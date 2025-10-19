@@ -304,17 +304,19 @@ class FileDownloader(object):
         :param: file_to_download: FileToDownload: file url to download
         :return: [(int,int)]: array of (start, end) tuples
         """
-        size = file_to_download.size
-        bytes_per_chunk = self.determine_bytes_per_chunk(size)
-        start = 0
+        file_size = file_to_download.size
+        if file_size == 0:
+            return []
+    
+        chunk_size = self.determine_bytes_per_chunk(file_size)
         ranges = []
-        while size > 0:
-            amount = bytes_per_chunk
-            if amount > size:
-                amount = size
-            ranges.append((start, start + amount - 1))
-            start += amount
-            size -= amount
+        start = 0
+    
+        while start < file_size:
+            end = min(start + chunk_size - 1, file_size - 1)
+            ranges.append((start, end))
+            start = end + 1
+    
         return ranges
 
     def determine_bytes_per_chunk(self, size):
