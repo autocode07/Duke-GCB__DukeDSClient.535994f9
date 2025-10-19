@@ -416,7 +416,7 @@ def download_file_part_run(download_context):
     return 'ok'
 
 
-class RetryChunkDownloader(object):
+class RetryChunkDownloader():
     def __init__(self, project_file, local_path, seek_amt, bytes_to_read, download_context):
         self.project_file = project_file
         self.local_path = local_path
@@ -460,14 +460,8 @@ class RetryChunkDownloader(object):
         :param file_download: FileDownload: contains data about file we will download
         :return: str, dict: url to download and headers to use
         """
-        headers = self.get_range_headers()
-        if file_download.http_headers:
-            headers.update(file_download.http_headers)
-        separator = ""
-        if not file_download.url.startswith("/"):
-            separator = "/"
-        url = '{}{}{}'.format(file_download.host, separator, file_download.url)
-        return url, headers
+        """TODO: Implement this function"""
+        pass
 
     def get_range_headers(self):
         range_start = self.seek_amt
@@ -520,6 +514,12 @@ class RetryChunkDownloader(object):
         elif self.actual_bytes_read < self.bytes_to_read:
             raise PartialChunkDownloadError(self.actual_bytes_read, self.bytes_to_read, self.local_path)
 
+    def revert_progress(self):
+        """
+        Update progress monitor with negative number so it is accurate since this download failed.
+        """
+        undo_size = self.actual_bytes_read * -1
+        self.download_context.send_processed_message(undo_size)
     def revert_progress(self):
         """
         Update progress monitor with negative number so it is accurate since this download failed.
