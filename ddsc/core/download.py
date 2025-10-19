@@ -248,13 +248,13 @@ class FileDownloader(object):
         self.download_files()
 
     def make_local_directories(self):
-        """
-        Create directories necessary to download the files into dest_directory
-        """
         for file_to_download in self.files_to_download:
             parent_dir = os.path.dirname(file_to_download.local_path)
             if parent_dir:
                 self._assure_dir_exists(parent_dir)
+        """
+        Create directories necessary to download the files into dest_directory
+        """
 
     def make_big_empty_files(self):
         """
