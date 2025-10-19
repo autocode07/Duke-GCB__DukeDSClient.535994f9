@@ -213,7 +213,8 @@ class SmallItemUploadTaskBuilder(object):
         Calls visit_* methods of self.
         :param project: project we will visit children of.
         """
-        ProjectWalker.walk_project(project, self)
+        """TODO: Implement this function"""
+        pass
 
     def visit_project(self, item):
         """

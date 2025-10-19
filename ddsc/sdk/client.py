@@ -45,12 +45,8 @@ class Client(object):
         :param project_name: name of the project to get.
         :return: Project
         """
-        projects = [project for project in self.get_projects() if project.name == project_name]
-        if not projects:
-            raise ItemNotFound("No project named {} found.".format(project_name))
-        if len(projects) != 1:
-            raise ValueError("Multiple projects found with name {}.".format(project_name))
-        return projects[0]
+        """TODO: Implement this function"""
+        pass
 
     def create_project(self, name, description):
         """
@@ -75,7 +71,8 @@ class Client(object):
         :param file_id: str: uuid of the file to fetch
         :return: File
         """
-        return self.dds_connection.get_file_by_id(file_id)
+        """TODO: Implement this function"""
+        pass
 
 
 class DDSConnection(object):

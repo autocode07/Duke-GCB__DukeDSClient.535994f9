@@ -17,7 +17,7 @@ PROJECT_LIST_EXCLUDE_RESPONSE_FIELDS = [
 # file hash and size.
 
 
-class RemoteStore(object):
+class RemoteStore():
     """
     Fetches project tree data from remote store.
     """
@@ -569,8 +569,8 @@ class RemoteAuthProvider(object):
 
 class NotFoundError(Exception):
     def __init__(self, message):
-        Exception.__init__(self, message)
-        self.message = message
+        """TODO: Implement this function"""
+        pass
 
 
 class ProjectNameOrId(object):

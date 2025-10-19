@@ -113,11 +113,8 @@ def _add_folders_positional_arg(arg_parser):
     Adds folders and/or filenames parameter to a parser.
     :param arg_parser: ArgumentParser parser to add this argument to.
     """
-    arg_parser.add_argument("folders",
-                            metavar='Folders',
-                            nargs="+",
-                            help="Names of the files and/or folders to upload to the remote project.",
-                            type=_paths_must_exists)
+    """TODO: Implement this function"""
+    pass
 
 
 def _add_folder_positional_arg(arg_parser):

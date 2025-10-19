@@ -460,14 +460,8 @@ class RetryChunkDownloader(object):
         :param file_download: FileDownload: contains data about file we will download
         :return: str, dict: url to download and headers to use
         """
-        headers = self.get_range_headers()
-        if file_download.http_headers:
-            headers.update(file_download.http_headers)
-        separator = ""
-        if not file_download.url.startswith("/"):
-            separator = "/"
-        url = '{}{}{}'.format(file_download.host, separator, file_download.url)
-        return url, headers
+        """TODO: Implement this function"""
+        pass
 
     def get_range_headers(self):
         range_start = self.seek_amt
