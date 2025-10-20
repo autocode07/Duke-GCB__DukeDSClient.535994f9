@@ -318,7 +318,8 @@ class Project(BaseResponseItem):
         Fetch the direct children of this project.
         :return: [File|Folder]
         """
-        return self.dds_connection.get_project_children(self.id)
+        """TODO: Implement this function"""
+        pass
 
     def get_child_for_path(self, path):
         """

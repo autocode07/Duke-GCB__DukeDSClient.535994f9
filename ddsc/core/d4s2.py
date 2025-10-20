@@ -271,7 +271,8 @@ class D4S2Project(object):
         :param user: RemoteUser user to receive permissions
         :param auth_role: str project role eg 'project_admin'
         """
-        self.remote_store.set_user_project_permission(project, user, auth_role)
+        """TODO: Implement this function"""
+        pass
 
     def deliver(self, project, new_project_name, to_user, share_users, force_send, path_filter, user_message):
         """
